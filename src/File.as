@@ -196,8 +196,11 @@ class File : Entry {
             ReadBuffer();
         }
 
-        buffer.Seek(0);
-        const uint64 magic = buffer.ReadUInt64();
+        uint64 magic = 0x0;
+        if (buffer.GetSize() > 0x0) {
+            buffer.Seek(0);
+            magic = buffer.ReadUInt64();
+        }
         buffer.Seek(0);
 
         if (true
@@ -215,7 +218,7 @@ class File : Entry {
 
         if (fileType == File::Type::Unknown) {
             if (magic & 0xFFFFFFFF == 0x46464952) {  // riff
-                buffer.Seek(8);
+                buffer.Seek(0x8);
                 switch (buffer.ReadUInt32()) {
                     case 0x45564157:  // wav
                         fileType = File::Type::Audio;
